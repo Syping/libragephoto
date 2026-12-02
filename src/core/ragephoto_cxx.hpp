@@ -22,10 +22,13 @@
 #ifdef __cplusplus
 #include "RagePhotoLibrary.h"
 #include "RagePhotoTypedefs.h"
-#include <iostream>
 #include <cstdlib>
 #include <cstdint>
 #include <cstdio>
+#include <string>
+#if (RAGEPHOTO_CXX_STD >= 17) && (__cplusplus >= 201703L)
+#include <string_view>
+#endif
 
 namespace ragephoto {
 
@@ -33,8 +36,7 @@ namespace ragephoto {
 * \brief GTA V and RDR 2 Photo Parser.
 * \class ragephoto::photo RagePhoto.hpp RagePhoto
 */
-class LIBRAGEPHOTO_CXX_PUBLIC photo
-{
+class LIBRAGEPHOTO_CXX_PUBLIC photo {
 public:
     /** Default sizes */
     enum DefaultSize : uint32_t {
