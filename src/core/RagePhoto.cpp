@@ -61,8 +61,8 @@
 typedef ragephoto::photo RagePhoto;
 
 /* RAGEPHOTO LIBRARY GLOBALS */
-int libraryflags = 0;
-const char* nullchar = "";
+static int libraryflags = 0;
+static const char* nullchar = "";
 
 /* BEGIN OF STATIC LIBRARY FUNCTIONS */
 #if defined(_WIN32) && ((RAGEPHOTO_CXX_STD < 17) || (__cplusplus < 201703L))

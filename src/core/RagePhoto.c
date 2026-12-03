@@ -45,8 +45,8 @@
 #endif
 
 /* RAGEPHOTO LIBRARY GLOBALS */
-int libraryflags = 0;
-const char* nullchar = "";
+static int libraryflags = 0;
+static const char* nullchar = "";
 
 /* BEGIN OF STATIC LIBRARY FUNCTIONS */
 static inline FILE* openFile(const char *filename, char accessMode)
