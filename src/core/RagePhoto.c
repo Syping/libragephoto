@@ -48,6 +48,27 @@
 static int libraryflags = 0;
 static const char* nullchar = "";
 
+#ifdef UNICODE_ICONV
+static iconv_t iconv_utf16le_to_utf8 = NULL;
+static iconv_t iconv_utf8_to_utf16le = NULL;
+
+static inline bool initIconvUtf16leToUtf8(iconv_t *instance) {
+    iconv_t iconv_instance = iconv_open("UTF-8", "UTF-16LE");
+    if (iconv_instance == (iconv_t)-1)
+        return false;
+    *instance = iconv_instance;
+    return true;
+}
+
+static inline bool initIconvUtf8ToUtf16le(iconv_t *instance) {
+    iconv_t iconv_instance = iconv_open("UTF-16LE", "UTF-8");
+    if (iconv_instance == (iconv_t)-1)
+        return false;
+    *instance = iconv_instance;
+    return true;
+}
+#endif
+
 /* BEGIN OF STATIC LIBRARY FUNCTIONS */
 static inline FILE* openFile(const char *filename, char accessMode)
 {
@@ -293,23 +314,21 @@ bool ragephotodata_load(RagePhotoData *rp_data, RagePhotoFormatParser *rp_parser
         }
 
 #if defined(UNICODE_ICONV)
-        iconv_t iconv_in = iconv_open("UTF-8", "UTF-16LE");
-        if (iconv_in == (iconv_t)-1) {
+        if (!iconv_utf16le_to_utf8 && !initIconvUtf16leToUtf8(&iconv_utf16le_to_utf8)) {
             rp_data->error = RAGEPHOTO_ERROR_UNICODEINITERROR; // 4
             return false;
         }
         rp_data->header = (char*)malloc(256);
         if (!rp_data->header) {
             rp_data->error = RAGEPHOTO_ERROR_HEADERMALLOCERROR; // 4
-            iconv_close(iconv_in);
             return false;
         }
         size_t src_s = sizeof(photoHeader);
         size_t dst_s = 256;
         char *src = photoHeader;
         char *dst = rp_data->header;
-        const size_t ret = iconv(iconv_in, &src, &src_s, &dst, &dst_s);
-        iconv_close(iconv_in);
+        const size_t ret = iconv(iconv_utf16le_to_utf8, &src, &src_s, &dst, &dst_s);
+        iconv(iconv_utf16le_to_utf8, NULL, NULL, NULL, NULL);
         if (ret == (size_t)-1) {
             rp_data->error = RAGEPHOTO_ERROR_UNICODEHEADERERROR; // 6
             return false;
@@ -763,8 +782,7 @@ bool ragephotodata_savef(RagePhotoData *rp_data, RagePhotoFormatParser *rp_parse
         }
 #if defined(UNICODE_ICONV) || defined(UNICODE_WINCVT)
 #if defined(UNICODE_ICONV)
-        iconv_t iconv_in = iconv_open("UTF-16LE", "UTF-8");
-        if (iconv_in == (iconv_t)-1) {
+        if (!iconv_utf8_to_utf16le && !initIconvUtf8ToUtf16le(&iconv_utf8_to_utf16le)) {
             rp_data->error = RAGEPHOTO_ERROR_UNICODEINITERROR; // 4
             return false;
         }
@@ -774,8 +792,8 @@ bool ragephotodata_savef(RagePhotoData *rp_data, RagePhotoFormatParser *rp_parse
         size_t dst_s = sizeof(photoHeader);
         char *src = rp_data->header;
         char *dst = photoHeader;
-        const size_t ret = iconv(iconv_in, &src, &src_s, &dst, &dst_s);
-        iconv_close(iconv_in);
+        const size_t ret = iconv(iconv_utf8_to_utf16le, &src, &src_s, &dst, &dst_s);
+        iconv(iconv_utf8_to_utf16le, NULL, NULL, NULL, NULL);
         if (ret == (size_t)-1) {
             rp_data->error = RAGEPHOTO_ERROR_UNICODEHEADERERROR; // 6
             return false;
