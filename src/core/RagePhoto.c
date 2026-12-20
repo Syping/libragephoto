@@ -78,14 +78,14 @@ static inline FILE* openFile(const char *filename, char accessMode)
     int wideCharSize = MultiByteToWideChar(CP_UTF8, 0, filename, -1, NULL, 0);
     if (!wideCharSize)
         return NULL;
-    wchar_t *wideCharFilename = (wchar_t*)malloc(wideCharSize * sizeof(wchar_t));
+    wchar_t *wideCharFilename = (wchar_t*)_malloca(wideCharSize * sizeof(wchar_t));
     if (!MultiByteToWideChar(CP_UTF8, 0, filename, -1, wideCharFilename, wideCharSize)) {
-        free(wideCharFilename);
+        _freea(wideCharFilename);
         return NULL;
     }
     FILE *file;
     errno_t error = _wfopen_s(&file, wideCharFilename, accessMode == 'r' ? L"rb" : L"wb");
-    free(wideCharFilename);
+    _freea(wideCharFilename);
     if (error)
         return NULL;
 #else
