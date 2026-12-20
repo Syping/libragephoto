@@ -1,6 +1,6 @@
 #[[**************************************************************************
 * libragephoto RAGE Photo Parser
-* Copyright (C) 2021-2025 Syping
+* Copyright (C) 2021-2026 Syping
 *
 * Redistribution and use in source and binary forms, with or without modification,
 * are permitted provided that the following conditions are met:
@@ -29,23 +29,11 @@ else()
         set(ICONV_SOURCE "${PROJECT_SOURCE_DIR}/tests/IconvTest.c")
         set(WINCVT_SOURCE "${PROJECT_SOURCE_DIR}/tests/WincvtTest.c")
     else()
-        set(CODECVT_SOURCE "${PROJECT_SOURCE_DIR}/tests/CodecvtTest.cpp")
         set(ICONV_SOURCE "${PROJECT_SOURCE_DIR}/tests/IconvTest.cpp")
         set(WINCVT_SOURCE "${PROJECT_SOURCE_DIR}/tests/WincvtTest.cpp")
     endif()
 
     # RagePhoto Unicode functionality tests
-    if (NOT RAGEPHOTO_C_LIBRARY)
-        message("-- Testing codecvt")
-        try_run(CODECVT_RUN CODECVT_COMPILE "${PROJECT_BINARY_DIR}" "${CODECVT_SOURCE}")
-        if (CODECVT_COMPILE AND CODECVT_RUN EQUAL 0)
-            set(CODECVT_COMPAT TRUE)
-            message("-- Testing codecvt - yes")
-        else()
-            message("-- Testing codecvt - no")
-        endif()
-    endif()
-
     message("-- Testing iconv")
     try_run(ICONV_RUN ICONV_COMPILE "${PROJECT_BINARY_DIR}" "${ICONV_SOURCE}")
     if (ICONV_COMPILE AND ICONV_RUN EQUAL 0)

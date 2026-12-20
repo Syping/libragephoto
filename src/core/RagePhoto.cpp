@@ -44,10 +44,7 @@
 #include <chrono>
 #endif
 
-#if defined UNICODE_CODECVT
-#include <codecvt>
-#include <locale>
-#elif defined UNICODE_ICONV
+#if defined UNICODE_ICONV
 #include <iconv.h>
 #endif
 
@@ -274,7 +271,7 @@ bool RagePhoto::load(const char *data, size_t length, RagePhotoData *rp_data, Ra
     }
 
     if (rp_data->photoFormat == PhotoFormat::GTA5 || rp_data->photoFormat == PhotoFormat::RDR2) {
-#if defined UNICODE_ICONV || defined UNICODE_CODECVT || defined UNICODE_WINCVT
+#if defined UNICODE_ICONV || defined UNICODE_WINCVT
         char photoHeader[256];
         size = readBuffer(data, photoHeader, &pos, 256, length);
         if (size != 256) {
@@ -282,21 +279,7 @@ bool RagePhoto::load(const char *data, size_t length, RagePhotoData *rp_data, Ra
             return false;
         }
 
-#if defined UNICODE_CODECVT
-        std::wstring_convert<std::codecvt_utf8_utf16<char16_t>,char16_t> convert;
-        const std::string photoHeader_string = convert.to_bytes(reinterpret_cast<char16_t*>(photoHeader));
-        if (convert.converted() == 0) {
-            rp_data->error = Error::UnicodeHeaderError; // 6
-            return false;
-        }
-        const size_t photoHeader_size = photoHeader_string.size() + 1;
-        rp_data->header = static_cast<char*>(malloc(photoHeader_size));
-        if (!rp_data->header) {
-            rp_data->error = Error::HeaderMallocError; // 4
-            return false;
-        }
-        memcpy(rp_data->header, photoHeader_string.data(), photoHeader_size);
-#elif defined UNICODE_ICONV
+#if defined UNICODE_ICONV
         iconv_t iconv_in = iconv_open("UTF-8", "UTF-16LE");
         if (iconv_in == (iconv_t)-1) {
             rp_data->error = Error::UnicodeInitError; // 4
@@ -734,21 +717,8 @@ bool RagePhoto::save(char *data, uint32_t photoFormat, RagePhotoData *rp_data, R
             rp_data->error = Error::IncompleteHeader; // 3
             return false;
         }
-#if defined UNICODE_ICONV || defined UNICODE_CODECVT || defined UNICODE_WINCVT
-#if defined UNICODE_CODECVT
-        std::wstring_convert<std::codecvt_utf8_utf16<char16_t>,char16_t> convert;
-        std::u16string photoHeader_string = convert.from_bytes(rp_data->header);
-        if (convert.converted() == 0) {
-            rp_data->error = Error::UnicodeHeaderError; // 6
-            return false;
-        }
-        const size_t photoHeader_size = photoHeader_string.size() * sizeof(char16_t);
-        if (photoHeader_size > 256) {
-            rp_data->error = Error::HeaderBufferTight; // 35
-            return false;
-        }
-        const char *photoHeader = reinterpret_cast<const char*>(photoHeader_string.data());
-#elif defined UNICODE_ICONV
+#if defined UNICODE_ICONV || defined UNICODE_WINCVT
+#if defined UNICODE_ICONV
         iconv_t iconv_in = iconv_open("UTF-16LE", "UTF-8");
         if (iconv_in == (iconv_t)-1) {
             rp_data->error = Error::UnicodeInitError; // 4
