@@ -194,7 +194,7 @@ static inline uint32_t joaatFromInitial(const char *data, size_t size, uint32_t 
 {
     uint32_t val = init_val;
     for (size_t i = 0; i != size; i++) {
-        val += data[i];
+        val += (int8_t)data[i];
         val += val << 10;
         val ^= val >> 6;
     }

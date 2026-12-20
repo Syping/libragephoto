@@ -176,7 +176,7 @@ inline uint32_t joaatFromInitial(const char *data, size_t size, uint32_t init_va
 {
     uint32_t val = init_val;
     for (size_t i = 0; i != size; i++) {
-        val += data[i];
+        val += static_cast<int8_t>(data[i]);
         val += val << 10;
         val ^= val >> 6;
     }
@@ -185,7 +185,6 @@ inline uint32_t joaatFromInitial(const char *data, size_t size, uint32_t init_va
     val += val << 15;
     return val;
 }
-
 /* END OF STATIC LIBRARY FUNCTIONS */
 
 /* BEGIN OF RAGEPHOTO CLASS */
