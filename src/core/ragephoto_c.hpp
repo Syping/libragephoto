@@ -90,6 +90,11 @@ public:
         UnicodeHeaderError = RAGEPHOTO_ERROR_UNICODEHEADERERROR, /**< Header can't be encoded/decoded successfully */
         Uninitialised = RAGEPHOTO_ERROR_UNINITIALISED /**< Uninitialised, file access failed */
     };
+    /** Header Initials */
+    enum HeaderInitials : uint32_t {
+        HIGTA5 = RAGEPHOTO_HEADERINITIAL_GTA5, /**< GTA V Header Initial */
+        HIRDR2 = RAGEPHOTO_HEADERINITIAL_RDR2 /**< RDR 2 Header Initial */
+    };
     /** Photo Formats */
     enum PhotoFormat : uint32_t {
         JPEG = RAGEPHOTO_FORMAT_JPEG, /**< JPEG Photo Format */

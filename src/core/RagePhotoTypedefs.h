@@ -140,6 +140,10 @@ typedef enum RagePhotoLibraryFlag {
 #define RAGEPHOTO_FORMAT_GTA5 UINT32_C(0x01000000) /**< GTA V Photo Format */
 #define RAGEPHOTO_FORMAT_RDR2 UINT32_C(0x04000000) /**< RDR 2 Photo Format */
 
+/* RagePhoto header initials */
+#define RAGEPHOTO_HEADERINITIAL_GTA5 UINT32_C(0x009DBEE6) /**< GTA V Header Initial */
+#define RAGEPHOTO_HEADERINITIAL_RDR2 UINT32_C(0x552B683F) /**< RDR 2 Header Initial */
+
 /* RagePhoto sign initials */
 #define RAGEPHOTO_SIGNINITIAL_GTA5 UINT32_C(0xE47AB81C) /**< GTA V Sign Initial */
 #define RAGEPHOTO_SIGNINITIAL_RDR2 UINT32_C(0x00FEEB1E) /**< RDR 2 Sign Initial */
