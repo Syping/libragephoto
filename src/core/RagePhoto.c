@@ -31,6 +31,7 @@
 #endif
 #include <fcntl.h>
 #include <io.h>
+#include <malloc.h>
 #include <windows.h>
 #endif
 
